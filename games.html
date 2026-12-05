@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>linda's games</title>
+  <meta name="description" content="Games Linda made. You can play all of them here.">
+  <link rel="icon" type="image/png" href="assets/img/items/heart.png">
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Pixelify+Sans:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="games-page" style="background-image:url('assets/img/bg/question.jpg')">
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <div id="wrap">
+    <div id="top">
+      <h1><img class="wobble" src="assets/img/titles/games.gif" alt="games"></h1>
+      <img class="guest" src="assets/img/stickers/toad.png" alt="" data-hover-sound="boing">
+    </div>
+  <nav class="window topmenu" aria-label="Pages"><div class="window-body">
+    <a href="index.html"><img src="assets/img/items/heart.png" alt=""><span>home</span></a>
+    <a href="about.html"><img src="assets/img/items/sign.png" alt=""><span>about me</span></a>
+    <a href="music.html"><img src="assets/img/items/disc.png" alt=""><span>music</span></a>
+    <a href="creative-tech.html"><img src="assets/img/items/redstone.png" alt=""><span>creative tech</span></a>
+    <a href="games.html" aria-current="page"><img src="assets/img/items/sword.png" alt=""><span>games</span></a>
+    <a href="art.html"><img src="assets/img/items/candle.png" alt=""><span>art</span></a>
+    <a href="misc.html"><img src="assets/img/items/cake.png" alt=""><span>misc</span></a>
+    <button class="sound-toggle" data-sound-toggle></button>
+  </div></nav>
+
+    <main id="main-content">
+      <!-- pick a game (the text lives in js/games.js) -->
+      <div id="picker">
+        <p class="howto"><kbd>◀</kbd> <kbd>▶</kbd> to choose, <kbd>A</kbd> or <kbd>START</kbd> to play</p>
+        <div class="ds-room">
+          <img src="assets/img/animals/pigeon.png" alt="" data-hover-sound="squeak">
+          <div class="ds" id="ds">
+            <div class="ds-screen ds-top" id="ds-top"></div>
+            <div class="ds-screen ds-bottom" id="ds-bottom" aria-live="polite"></div>
+            <img src="assets/img/ds.png" alt="" class="ds-shell">
+            <button class="ds-btn dpad-left" data-action="prev" aria-label="Previous game"></button>
+            <button class="ds-btn dpad-right" data-action="next" aria-label="Next game"></button>
+            <button class="ds-btn dpad-up" data-action="prev" aria-label="Previous game" tabindex="-1"></button>
+            <button class="ds-btn dpad-down" data-action="next" aria-label="Next game" tabindex="-1"></button>
+            <button class="ds-btn btn-a" data-action="open" aria-label="A: open this game"></button>
+            <button class="ds-btn btn-b" data-action="prev" aria-label="Previous game" tabindex="-1"></button>
+            <button class="ds-btn btn-x" data-action="next" aria-label="Next game" tabindex="-1"></button>
+            <button class="ds-btn btn-y" data-action="prev" aria-label="Previous game" tabindex="-1"></button>
+            <button class="ds-btn btn-start" data-action="open" aria-label="Start: open this game" tabindex="-1"></button>
+            <button class="ds-btn btn-select" data-action="open" aria-label="Select: open this game" tabindex="-1"></button>
+          </div>
+          <img src="assets/img/animals/frog.png" alt="" data-hover-sound="boing">
+        </div>
+      </div>
+      <!-- the opened game goes here -->
+      <div id="cartridge" hidden></div>
+    </main>
+    <div id="foot">© 2026 Linda Mirabelli</div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/games.js"></script>
+</body>
+</html>

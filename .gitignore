@@ -1,0 +1,6 @@
+# source material, not part of the site
+_*/
+.vs/
+*.tmp
+desktop.ini
+Thumbs.db

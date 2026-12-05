@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>linda's art</title>
+  <meta name="description" content="Weird paintings by Linda.">
+  <link rel="icon" type="image/png" href="assets/img/items/heart.png">
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Pixelify+Sans:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="art-page" style="background-image:url('assets/img/bg/carpet.jpg')">
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <div id="top"><h1><img class="wobble" src="assets/img/titles/art.gif" alt="art"></h1></div>
+  <nav class="window topmenu" aria-label="Pages"><div class="window-body">
+    <a href="index.html"><img src="assets/img/items/heart.png" alt=""><span>home</span></a>
+    <a href="about.html"><img src="assets/img/items/sign.png" alt=""><span>about me</span></a>
+    <a href="music.html"><img src="assets/img/items/disc.png" alt=""><span>music</span></a>
+    <a href="creative-tech.html"><img src="assets/img/items/redstone.png" alt=""><span>creative tech</span></a>
+    <a href="games.html"><img src="assets/img/items/sword.png" alt=""><span>games</span></a>
+    <a href="art.html" aria-current="page"><img src="assets/img/items/candle.png" alt=""><span>art</span></a>
+    <a href="misc.html"><img src="assets/img/items/cake.png" alt=""><span>misc</span></a>
+    <button class="sound-toggle" data-sound-toggle></button>
+  </div></nav>
+
+  <main id="main-content">
+    <div class="window note"><div class="window-body">My whole portfolio could fall under art, programming and electronics included. But here I want to share
+      weird paintings and drawings I did over the years. I never took lessons and I'd love to be more consistent, but I still enjoy using art supplies.</div></div>
+    <div class="gallery-wall">
+        <button class="painting" data-zoom="assets/img/art/the-last-cartridge.jpg" data-caption="the last cartridge: a satire piece about games being sold less and less as physical copies">
+          <img src="assets/img/art/the-last-cartridge.jpg" alt="Painting: a Super Mario cartridge on a deep red background">
+          <span class="plaque">the last cartridge<small>a satire piece about games being sold less and less as physical copies</small></span>
+        </button>
+        <button class="painting" data-zoom="assets/img/art/cat.jpg" data-caption="Zelda: 2 overlapping polaroids made my cat (Zelda) come out with 3 eyes in the picture, and it inspired this">
+          <img src="assets/img/art/cat.jpg" alt="Painting: Zelda, a black cat with three yellow eyes, mouth open">
+          <span class="plaque">Zelda<small>2 overlapping polaroids made my cat (Zelda) come out with 3 eyes in the picture, and it inspired this</small></span>
+        </button>
+        <button class="painting" data-zoom="assets/img/art/squidward.jpg" data-caption="squidward: a classic. copied from the master himself.">
+          <img src="assets/img/art/squidward.jpg" alt="Painting: a wobbly green Squidward on a yellow background">
+          <span class="plaque">squidward<small>a classic. copied from the master himself.</small></span>
+        </button>
+      </div>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script>
+    // paintings swing when you brush past them
+    document.querySelectorAll('.painting').forEach((p) => {
+      p.addEventListener('pointerenter', () => {
+        if (p.classList.contains('swing')) return;
+        p.classList.add('swing');
+        sfx.play('swish');
+        p.addEventListener('animationend', () => p.classList.remove('swing'), { once: true });
+      });
+    });
+  </script>
+</body>
+</html>

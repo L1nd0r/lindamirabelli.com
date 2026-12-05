@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff14c4"/>
+      <stop offset="1" stop-color="#ffcbf2"/>
+    </linearGradient>
+  </defs>
+  <rect width="88" height="31" fill="#4b1240"/>
+  <rect x="1" y="1" width="86" height="29" fill="url(#g)"/>
+  <rect x="1" y="1" width="86" height="12" fill="#fff" opacity=".25"/>
+  <!-- pixel heart -->
+  <g fill="#fff">
+    <rect x="7" y="10" width="3" height="2"/><rect x="12" y="10" width="3" height="2"/>
+    <rect x="6" y="12" width="10" height="3"/><rect x="7" y="15" width="8" height="2"/>
+    <rect x="8" y="17" width="6" height="2"/><rect x="9" y="19" width="4" height="2"/><rect x="10" y="21" width="2" height="1"/>
+  </g>
+  <text x="52" y="20" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="12" fill="#4b1240">linda</text>
+  <text x="51" y="19" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="12" fill="#fff">linda</text>
+  <rect x="78" y="6" width="2" height="2" fill="#fff"/><rect x="82" y="22" width="2" height="2" fill="#fff"/>
+</svg>
