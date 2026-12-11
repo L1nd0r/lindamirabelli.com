@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secret Santa</title>
+<meta name="claude:search" content="A Secret Santa scratch card for a group of friends. Each person enters their personal code and scratches a gold foil ticket to reveal who they are buying a gift for. Looks like a festive scratch-off lottery ticket on a deep red background with falling snow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, warm, a little suspense
+   IDEA: a scratch-off lottery ticket from a Christmas market stall
+   PICTURE: the ticket itself, gold foil over the name
+   COLOUR and TYPE: holly red ground, white ticket, gold foil, pine green; Bowlby One + DM Sans
+   LAYOUT: one centred ticket, entry form first, scratch area after */
+:root{color-scheme:light dark;--bg:light-dark(#b0132e,#3d0611);--card:light-dark(#fffaf3,#211417);--ink:light-dark(#2a0a10,#fbeee6);--soft:light-dark(#7a4a50,#c9a8a8);--pine:light-dark(#0f5a3a,#5fc79a);--gold:#d9a521;--line:light-dark(#ead9cc,#3a2529)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#snow{position:fixed;inset:0;pointer-events:none;width:100%;height:100%}
+main{position:relative;min-height:100%;display:grid;place-items:center;padding:32px 16px}
+.ticket{width:min(420px,100%);background:var(--card);border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative;overflow:hidden}
+.ticket::before,.ticket::after{content:"";position:absolute;top:118px;width:28px;height:28px;border-radius:50%;background:var(--bg)}
+.ticket::before{left:-14px}.ticket::after{right:-14px}
+.top{background:var(--pine);color:#fffaf3;padding:22px 24px 26px;text-align:center}
+.top small{display:block;font-weight:600;opacity:.85}
+h1{font:400 40px/1.05 "Bowlby One",Impact,sans-serif;margin:4px 0 0;letter-spacing:.5px}
+.body{padding:28px 24px 26px;border-top:2px dashed var(--line)}
+.lead{margin:0 0 16px;text-align:center;color:var(--soft)}
+label{display:block;font-weight:700;margin-bottom:6px}
+input{width:100%;font:600 18px/1 "DM Sans",sans-serif;padding:14px 16px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);text-transform:uppercase;letter-spacing:1px}
+input:focus{outline:none;border-color:var(--gold)}
+button{font:700 17px/1 "DM Sans",sans-serif;min-height:48px;width:100%;margin-top:12px;border:0;border-radius:12px;background:var(--bg);color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.6;cursor:wait}
+.msg{min-height:24px;margin:10px 0 0;text-align:center;font-weight:600;color:var(--bg)}
+:root[data-theme=dark] .msg{color:#ff8a9b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .msg{color:#ff8a9b}}
+.hi{text-align:center;margin:0 0 14px;font-weight:700;font-size:18px}
+.scratch{position:relative;height:170px;border-radius:14px;overflow:hidden;border:2px solid var(--line)}
+.prize{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:10px}
+.prize small{color:var(--soft);font-weight:600}
+.name{font:400 clamp(34px,10vw,46px)/1.05 "Bowlby One",Impact,sans-serif;color:var(--bg);margin-top:4px;overflow-wrap:anywhere}
+:root[data-theme=dark] .name{color:#ff8a9b}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .name{color:#ff8a9b}}
+#foil{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s}
+#foil.gone{opacity:0;pointer-events:none}
+.after{text-align:center;color:var(--soft);margin:14px 0 0;font-size:15px}
+.link{background:none;color:var(--soft);text-decoration:underline;min-height:44px;margin-top:4px;font-weight:600;font-size:15px}
+.done .name{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+[hidden]{display:none!important}
+</style>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+ <div class="ticket">
+  <div class="top"><small>Christmas 2026</small><h1>Secret Santa</h1></div>
+  <div class="body">
+   <form id="entry">
+    <p class="lead">Open the personal link you got, or paste your code here.</p>
+    <label for="code">Your code</label>
+    <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX">
+    <button id="go" type="submit">Get my ticket</button>
+    <p class="msg" id="msg" role="status"></p>
+   </form>
+   <section id="card" hidden>
+    <p class="hi" id="hi"></p>
+    <div class="scratch" id="area">
+     <div class="prize"><small>You're gifting</small><div class="name" id="who"></div></div>
+     <canvas id="foil" aria-label="Scratch the gold foil to reveal your person"></canvas>
+    </div>
+    <p class="after" id="after">Scratch the gold with your finger.</p>
+    <button class="link" id="reveal" type="button">Can't scratch? Reveal it</button>
+   </section>
+  </div>
+ </div>
+</main>
+<script>
+{
+const TICKETS = [{"s":"JlRMgFhodC6+8efwqpSpOg==","i":"GBCAIC68EuhWPCc8","c":"6DBH1l4Tg5dZUfUkFiuURsbrLX/+hCbUj867LXAER6wlRSlMSzBqvkZKNP4="},{"s":"LxSJlYy+/4KQDJbPUYu7xg==","i":"Hd59tRzaSipiGj4e","c":"i4ETdz88ONWKHb5DzjTot18iaxmzj1uTJ5Vubj925FdgbOfJ8pKwaWe9"},{"s":"sFjuULad4knZwHXaXMJ9QQ==","i":"gN0DtQtxGh5S5HrE","c":"wp3FnDWrzj4ZnwOJSl2OzRudp8jHtCw60dLFcHndzPYVaGCI75C9bvCC3Q=="},{"s":"vfODlIDUg0YnHaCz5s8fRA==","i":"BdHQkgFp3CewGbiX","c":"upz237i8O9dAKwN4HTIjB57QqaLIO5Nbdl/u0Hwj018ohrCASt+rQA=="},{"s":"aw0omsT8+LlLXsHH435s7A==","i":"hnogRIo33FOFg0CB","c":"/16JIUrUIFoFXc6r2/pPaHjB+cSGDt5zq3Po7uCE0KDwK+rYcQdH1vE="},{"s":"1LETEqKDZtuADUdx7elQmg==","i":"DOYy7OjkNJc3wArm","c":"JYGwiS5/dwrFKvkct4Gi5eEpFtQHvb8YQYg1V4bAviwWmRcMW2+6O2yDEw=="},{"s":"7LFsDSn3OK8ArWX6REyhzQ==","i":"YAQqKh+SCn4GD1bY","c":"NOFMC+uglk9V4Lgqpt8hO8xhfo38g0nFDeP7+v++T68nuKLjFg97cCZ8"},{"s":"SN87YoBAUFyshKzZmVh8Vw==","i":"esDPxuIePXMhNu1C","c":"jwm7hv6xRR/mMDQ4tAxPdWgklfIsKwRfXi51DKfBKBYsqAqGrIVWmJstXDrk"},{"s":"7Sq6rB2ydPlvCtbNVQVO0w==","i":"z3J4OKCLvlPNY2Nh","c":"460DxgologM8SUu3IvbaKNkbacBMS6xhqZ7LI1FAbEFROPP2RtB7"}];
+const $ = id => document.getElementById(id);
+const enc = new TextEncoder(), dec = new TextDecoder();
+const unb = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function open(code){
+  const base = await crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey']);
+  const tries = TICKETS.map(async t => {
+    const key = await crypto.subtle.deriveKey({name:'PBKDF2',salt:unb(t.s),iterations:200000,hash:'SHA-256'}, base, {name:'AES-GCM',length:256}, false, ['decrypt']);
+    const pt = await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(t.i)}, key, unb(t.c));
+    return JSON.parse(dec.decode(pt));
+  });
+  return Promise.any(tries);
+}
+
+async function submit(code){
+  code = code.trim().toUpperCase().replace(/\s+/g,'');
+  if(!code){ $('msg').textContent = 'Type your code first.'; return; }
+  $('go').disabled = true; $('go').textContent = 'Unwrapping...'; $('msg').textContent = '';
+  try {
+    const res = await open(code);
+    try { localStorage.setItem('santa-code', code); } catch(e){}
+    show(res);
+  } catch(e){
+    $('msg').textContent = "That code doesn't match any ticket. Check for typos.";
+  }
+  $('go').disabled = false; $('go').textContent = 'Get my ticket';
+}
+
+$('entry').addEventListener('submit', e => { e.preventDefault(); submit($('code').value); });
+
+let revealed = false;
+function show(res){
+  $('entry').hidden = true; $('card').hidden = false;
+  $('hi').textContent = 'Hi ' + res.g + ', your person is under the foil';
+  $('who').textContent = res.r;
+  requestAnimationFrame(drawFoil);
+}
+
+const foil = $('foil'); const fx = foil.getContext('2d');
+function drawFoil(){
+  const r = foil.getBoundingClientRect(), d = devicePixelRatio || 1;
+  foil.width = r.width * d; foil.height = r.height * d;
+  fx.setTransform(d,0,0,d,0,0);
+  const g = fx.createLinearGradient(0,0,r.width,r.height);
+  g.addColorStop(0,'#f3d36b'); g.addColorStop(.45,'#c8921b'); g.addColorStop(.55,'#e9c25a'); g.addColorStop(1,'#a87412');
+  fx.fillStyle = g; fx.fillRect(0,0,r.width,r.height);
+  fx.fillStyle = 'rgba(255,255,255,.28)';
+  for(let i=0;i<60;i++){ const x=(i*73)%r.width, y=(i*41)%r.height; star(x,y,3+(i%3)); }
+  fx.fillStyle = 'rgba(80,45,0,.75)'; fx.textAlign = 'center'; fx.textBaseline = 'middle';
+  fx.font = '400 26px "Bowlby One", Impact, sans-serif'; fx.fillText('SCRATCH HERE', r.width/2, r.height/2);
+  fx.globalCompositeOperation = 'destination-out';
+  fx.lineCap = fx.lineJoin = 'round'; fx.lineWidth = 42;
+}
+function star(x,y,s){ fx.beginPath(); for(let k=0;k<10;k++){ const a=k*Math.PI/5, l=k%2?s*.45:s; fx.lineTo(x+Math.cos(a)*l, y+Math.sin(a)*l); } fx.fill(); }
+
+let last = null, moves = 0;
+function pt(e){ const r = foil.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
+foil.addEventListener('pointerdown', e => { if(revealed) return; foil.setPointerCapture(e.pointerId); last = pt(e); scratch(last); });
+foil.addEventListener('pointermove', e => { if(!last || revealed) return; scratch(pt(e)); });
+const stop = () => { last = null; check(); };
+foil.addEventListener('pointerup', stop); foil.addEventListener('pointercancel', stop);
+function scratch(p){
+  fx.beginPath(); fx.moveTo(last.x,last.y); fx.lineTo(p.x,p.y); fx.stroke();
+  fx.beginPath(); fx.arc(p.x,p.y,21,0,Math.PI*2); fx.fill();
+  last = p; if(++moves % 12 === 0) check();
+}
+function check(){
+  if(revealed) return;
+  const {width:w,height:h} = foil; const data = fx.getImageData(0,0,w,h).data;
+  let clear = 0, n = 0;
+  for(let i=3;i<data.length;i+=4*40){ n++; if(data[i]===0) clear++; }
+  if(clear/n > .55) reveal();
+}
+function reveal(){
+  revealed = true; foil.classList.add('gone'); $('area').classList.add('done');
+  $('reveal').hidden = true;
+  $('after').textContent = 'Keep it secret. See you at the exchange!';
+}
+$('reveal').addEventListener('click', reveal);
+
+const hash = decodeURIComponent(location.hash.slice(1));
+let saved = null; try { saved = localStorage.getItem('santa-code'); } catch(e){}
+if(hash){ $('code').value = hash; submit(hash); } else if(saved){ $('code').value = saved; }
+
+const sn = $('snow'), sx = sn.getContext('2d'); let flakes = [];
+function size(){ sn.width = innerWidth; sn.height = innerHeight; flakes = Array.from({length:Math.round(innerWidth/14)}, () => ({x:Math.random()*innerWidth, y:Math.random()*innerHeight, r:1+Math.random()*2.5, v:.3+Math.random()*.8})); }
+addEventListener('resize', size); size();
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){
+  sx.clearRect(0,0,sn.width,sn.height); sx.fillStyle = 'rgba(255,255,255,.7)';
+  for(const f of flakes){ f.y += f.v; f.x += Math.sin(f.y/40)*.3; if(f.y > sn.height){ f.y = -5; f.x = Math.random()*sn.width; } sx.beginPath(); sx.arc(f.x,f.y,f.r,0,Math.PI*2); sx.fill(); }
+  if(!still) requestAnimationFrame(tick);
+}
+tick();
+}
+</script>
+</body>
+</html>
