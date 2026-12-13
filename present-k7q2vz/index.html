@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Guess my present</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at 50% 30%, #3b1f5e, #120a1f 70%);
+    color: #f5eefc; padding: 24px; overflow: hidden;
+  }
+  .card { width: 100%; max-width: 420px; text-align: center; position: relative; z-index: 2; }
+  .gift { font-size: 72px; margin-bottom: 8px; display: inline-block; }
+  .gift.shake { animation: shake .4s; }
+  @keyframes shake { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-12deg)} 75%{transform:rotate(12deg)} }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  p.sub { margin: 0 0 24px; opacity: .75; }
+  input {
+    width: 100%; font-size: 18px; padding: 16px; border-radius: 14px; border: 2px solid #6d4a9c;
+    background: #1e1230; color: #fff; outline: none;
+  }
+  input:focus { border-color: #c79bff; }
+  button {
+    width: 100%; margin-top: 12px; font-size: 18px; font-weight: 600; padding: 16px; border: 0;
+    border-radius: 14px; background: #c79bff; color: #1a0d2b; cursor: pointer;
+  }
+  button:active { transform: scale(.98); }
+  #msg { min-height: 28px; margin-top: 18px; font-size: 18px; }
+  #count { margin-top: 6px; font-size: 13px; opacity: .5; }
+  #win { display: none; }
+  #win h1 { font-size: 34px; line-height: 1.2; }
+  #win .gift { font-size: 96px; animation: pop .6s ease-out; }
+  @keyframes pop { 0%{transform:scale(0)} 70%{transform:scale(1.2)} 100%{transform:scale(1)} }
+  .spark { position: fixed; top: -20px; font-size: 22px; z-index: 1; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+</style>
+</head>
+<body>
+  <div class="card" id="game">
+    <div class="gift" id="gift">🎁</div>
+    <h1>Guess my present</h1>
+    <p class="sub">Type your guess. Unlimited tries.</p>
+    <input id="guess" placeholder="I think it's..." autocomplete="off" autofocus>
+    <button id="go">Guess</button>
+    <div id="msg"></div>
+    <div id="count"></div>
+  </div>
+
+  <div class="card" id="win">
+    <div class="gift">🎩</div>
+    <h1>You got it!<br>You're up. Go prepare your magic trick.</h1>
+  </div>
+
+<script>
+  // keywords are base64 encoded so nobody spots the answer in the page source
+  const WIN  = atob("bWFnaSxtYWdv").split(",");
+  const WARM = atob("Ym94LHNjYXRvbGEsZG9vcyx0cmljayx0cnVjY28sY2FyZCxjYXJ0ZSxwdXp6bGUsdG95LGdhbWUsZ2lvY28=").split(",");
+
+  const nope = [
+    "Nope. Try again.",
+    "Not even close.",
+    "Cold. Very cold.",
+    "Interesting guess. Wrong though.",
+    "Nah. Think again.",
+    "Would be nice, but no."
+  ];
+
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+
+  let tries = 0;
+  const input = document.getElementById("guess");
+  const msg = document.getElementById("msg");
+  const count = document.getElementById("count");
+  const gift = document.getElementById("gift");
+
+  function guess() {
+    const g = norm(input.value);
+    if (!g) return;
+    tries++;
+    count.textContent = tries + (tries === 1 ? " guess" : " guesses");
+
+    if (WIN.some(w => g.includes(w))) return win();
+
+    gift.classList.remove("shake"); void gift.offsetWidth; gift.classList.add("shake");
+    msg.textContent = WARM.some(w => g.includes(w))
+      ? "Ooh, getting warmer..."
+      : nope[Math.floor(Math.random() * nope.length)];
+    input.value = "";
+    input.focus();
+  }
+
+  function win() {
+    document.getElementById("game").style.display = "none";
+    document.getElementById("win").style.display = "block";
+    if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+    const icons = ["✨", "🃏", "🎩", "⭐", "🪄"];
+    for (let i = 0; i < 60; i++) {
+      const s = document.createElement("div");
+      s.className = "spark";
+      s.textContent = icons[i % icons.length];
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.animationDuration = 2 + Math.random() * 3 + "s";
+      s.style.animationDelay = Math.random() * 1.5 + "s";
+      document.body.appendChild(s);
+    }
+  }
+
+  document.getElementById("go").onclick = guess;
+  input.addEventListener("keydown", e => { if (e.key === "Enter") guess(); });
+</script>
+</body>
+</html>
